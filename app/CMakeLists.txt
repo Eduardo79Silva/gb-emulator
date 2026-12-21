@@ -1,4 +1,6 @@
-add_executable(GBEmulatorApp)
+add_executable(GBEmulatorApp
+    src/main.cpp
+)
 
 target_link_libraries(GBEmulatorApp
     PRIVATE

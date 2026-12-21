@@ -1,4 +1,7 @@
-add_library(GBEmulatorCore)
+add_library(GBEmulatorCore
+    src/utils.cpp
+    src/cpu/mod.cpp
+)
 
 target_include_directories(GBEmulatorCore
     PUBLIC
