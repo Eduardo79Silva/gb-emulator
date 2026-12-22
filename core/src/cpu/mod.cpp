@@ -29,6 +29,10 @@ uint8_t Cpu::get_r8(Regs r) const {
     return Cpu::h;
   case Regs::L:
     return Cpu::l;
+  case Regs::HL: {
+    uint16_t addr = Cpu::get_r16(Regs16::HL);
+    return Cpu::read_ram(addr);
+  }
   default:
     throw std::invalid_argument("received value different from Regs enum");
   }
@@ -60,6 +64,10 @@ void Cpu::set_r8(Regs r, uint8_t val) {
   case Regs::L:
     Cpu::l = val;
     break;
+  case Regs::HL: {
+    uint16_t addr = Cpu::get_r16(Regs16::HL);
+    return Cpu::write_ram(addr, val);
+  }
   default:
     throw std::invalid_argument("received value different from Regs enum");
   }

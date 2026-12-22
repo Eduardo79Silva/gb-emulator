@@ -4,7 +4,7 @@
 
 namespace gb {
 
-enum class Regs { A, B, C, D, E, F, H, L };
+enum class Regs { A, B, C, D, E, F, H, L, HL };
 
 enum class Regs16 { AF, BC, DE, HL, SP };
 
