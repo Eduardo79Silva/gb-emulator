@@ -23,6 +23,18 @@ public:
   bool get_flag(Flags f) const;
   void set_flag(Flags f, bool val);
 
+  uint8_t read_ram(uint16_t addr) const;
+  void write_ram(uint16_t addr, uint8_t val);
+
+  uint8_t fetch();
+  uint16_t fetch_u16();
+
+  void dec_r16(Regs16 r);
+  void inc_r16(Regs16 r);
+
+  void dec_r8(Regs r);
+  void inc_r8(Regs r);
+
 private:
   std::uint16_t pc;
   std::uint16_t sp;

@@ -164,4 +164,57 @@ void Cpu::set_flag(Flags f, bool val) {
   }
 }
 
+uint8_t Cpu::read_ram(uint16_t addr) const { return 0; } // Todo
+
+void Cpu::write_ram(uint16_t addr, uint8_t val) {} // Todo
+
+uint8_t Cpu::fetch() {
+  uint8_t val = read_ram(Cpu::pc);
+  Cpu::pc++;
+  return val;
+}
+
+uint16_t Cpu::fetch_u16() {
+  uint8_t low = Cpu::fetch();
+  uint8_t high = Cpu::fetch();
+
+  uint16_t val = merge_bytes(high, low);
+
+  return val;
+}
+
+void Cpu::dec_r16(Regs16 r) {
+  const uint16_t val = Cpu::get_r16(r);
+  const uint16_t dec = val - 1;
+  Cpu::set_r16(r, dec);
+}
+
+void Cpu::inc_r16(Regs16 r) {
+  const uint16_t val = Cpu::get_r16(r);
+  const uint16_t inc = val + 1;
+  Cpu::set_r16(r, inc);
+}
+
+void Cpu::dec_r8(Regs r) {
+  const uint16_t val = Cpu::get_r8(r);
+  const uint16_t dec = val - 1;
+  const bool set_h = check_h_borrow_u8(val, 1);
+
+  Cpu::set_r8(r, dec);
+  Cpu::set_flag(Flags::N, true);
+  Cpu::set_flag(Flags::Z, dec == 0);
+  Cpu::set_flag(Flags::H, set_h);
+}
+
+void Cpu::inc_r8(Regs r) {
+  const uint16_t val = Cpu::get_r8(r);
+  const uint16_t inc = val + 1;
+  const bool set_h = check_h_carry_u8(val, val);
+
+  Cpu::set_r8(r, inc);
+  Cpu::set_flag(Flags::N, false);
+  Cpu::set_flag(Flags::Z, inc == 0);
+  Cpu::set_flag(Flags::H, set_h);
+}
+
 } // namespace gb
