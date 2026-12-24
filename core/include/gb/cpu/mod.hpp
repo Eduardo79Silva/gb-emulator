@@ -35,6 +35,12 @@ public:
   void dec_r8(Regs r);
   void inc_r8(Regs r);
 
+  void and_a_u8(uint8_t val);
+  void or_a_u8(uint8_t val);
+  void xor_a_u8(uint8_t val);
+  void add_a_u8(uint8_t val, bool adc);
+  void sub_a_u8(uint8_t val, bool sdc);
+
 private:
   std::uint16_t pc;
   std::uint16_t sp;
